@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # IdeaHub
 
 IdeaHub serves its frontend from Express and stores accounts, ideas, votes,
@@ -47,3 +48,6 @@ does not print or store the supplied password.
 `npm.cmd test` runs a PostgreSQL-backed integration test. It creates uniquely
 named temporary member/admin records and removes those test records afterward.
 Run it only against a development database, never production.
+=======
+# ideahub
+>>>>>>> e0256650918b0c92102247e24b698f438ec468de
