@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>IdeaHub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>IdeaHub</h1>
+    <p>Share ideas. Build together.</p>
+
+    <nav aria-label="Main navigation">
+      <button type="button" data-page="feed">Public Feed</button>
+      <button type="button" data-page="my-ideas" data-member>My Ideas</button>
+      <button type="button" data-page="propose" data-member>Propose an Idea</button>
+      <button type="button" data-page="profile" data-member>Profile</button>
+      <button type="button" data-page="admin" data-admin>Admin Dashboard</button>
+      <button type="button" data-page="login" data-guest>Log in</button>
+      <button type="button" data-page="signup" data-guest>Sign up</button>
+      <button type="button" id="logoutButton" data-member>Log out</button>
+    </nav>
+
+    <p id="sessionInfo">You are browsing as a visitor.</p>
+  </header>
+
+  <main>
+    <p id="appNotice" role="status" aria-live="polite" hidden></p>
+
+    <!-- PUBLIC FEED -->
+    <section id="page-feed" data-page-section>
+      <div class="feed-hero">
+        <span class="feed-kicker">Community ideas</span>
+        <h2>Public Feed</h2>
+        <p>Explore ideas approved by the administrator.</p>
+      </div>
+
+      <div class="feed-toolbar" aria-label="Feed filters">
+        <label class="field-search" for="searchInput">
+          <span>Search ideas</span>
+          <input id="searchInput" type="search"
+            placeholder="Search by title or description">
+        </label>
+
+        <label for="categoryFilter">
+          <span>Category</span>
+          <select id="categoryFilter">
+            <option value="all">All categories</option>
+            <option value="Projects">Projects</option>
+            <option value="Events">Events</option>
+            <option value="Workshops">Workshops</option>
+            <option value="Improvements">Improvements</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label for="sortSelect">
+          <span>Sort by</span>
+          <select id="sortSelect">
+            <option value="recent">Most recent</option>
+            <option value="popular">Most votes</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="featuredIdeas"></div>
+
+      <h3>All approved ideas</h3>
+      <div id="ideasFeed"></div>
+
+      <p id="emptyFeedMessage" hidden>
+        No approved ideas match your search.
+      </p>
+    </section>
+
+    <!-- IDEA DETAILS -->
+    <section id="page-details" data-page-section hidden>
+      <button type="button" data-page="feed">Back to feed</button>
+      <div id="ideaDetails"></div>
+    </section>
+
+    <!-- LOGIN -->
+    <section id="page-login" data-page-section hidden>
+      <h2>Log in</h2>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email</label>
+        <input id="loginEmail" type="email" autocomplete="email" required>
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+
+        <button type="submit">Log in</button>
+      </form>
+
+      <p id="loginMessage" role="status"></p>
+    </section>
+
+    <!-- SIGN UP -->
+    <section id="page-signup" data-page-section hidden>
+      <h2>Create an account</h2>
+
+      <form id="signupForm">
+        <label for="signupName">Full name</label>
+        <input id="signupName" autocomplete="name" required>
+
+        <label for="signupUsername">Username</label>
+        <input id="signupUsername" autocomplete="username" required>
+
+        <label for="signupEmail">Email</label>
+        <input id="signupEmail" type="email" autocomplete="email" required>
+
+        <label for="signupPassword">Password</label>
+        <input id="signupPassword" type="password"
+          minlength="8" autocomplete="new-password" required>
+
+        <button type="submit">Create account</button>
+      </form>
+
+      <p id="signupMessage" role="status"></p>
+    </section>
+
+    <!-- PROPOSE IDEA -->
+    <section id="page-propose" data-page-section hidden>
+      <h2>Propose an idea</h2>
+
+      <p>
+        Every new proposal starts as pending and must be
+        reviewed by an admin.
+      </p>
+
+      <form id="proposalForm">
+        <label for="ideaTitle">Title</label>
+        <input id="ideaTitle" maxlength="100" required>
+
+        <label for="ideaDescription">Description</label>
+        <textarea id="ideaDescription" rows="6" required></textarea>
+
+        <label for="ideaCategory">Category</label>
+        <select id="ideaCategory" required>
+          <option value="">Choose a category</option>
+          <option>Projects</option>
+          <option>Events</option>
+          <option>Workshops</option>
+          <option>Improvements</option>
+          <option>Other</option>
+        </select>
+
+        <button type="submit">Submit for review</button>
+      </form>
+
+      <p id="proposalMessage" role="status"></p>
+    </section>
+
+    <!-- MY IDEAS -->
+    <section id="page-my-ideas" data-page-section hidden>
+      <h2>My Ideas</h2>
+
+      <p>
+        Track your proposals, their statuses and rejection reasons.
+      </p>
+
+      <div id="myIdeasList"></div>
+
+      <p id="myIdeasEmpty" hidden>
+        You have not submitted any ideas yet.
+      </p>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="page-profile" data-page-section hidden>
+      <h2>My Profile</h2>
+
+      <form id="profileForm">
+        <label for="profileFullName">Full name</label>
+        <input id="profileFullName" required>
+
+        <label for="profileUsername">Username</label>
+        <input id="profileUsername" required>
+
+        <label for="profileBio">Biography</label>
+        <textarea id="profileBio" rows="4"></textarea>
+
+        <label for="profileAvatar">Profile picture URL (optional)</label>
+        <input id="profileAvatar" type="url">
+
+        <button type="submit">Save profile</button>
+      </form>
+
+      <p id="profileMessage" role="status"></p>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="page-admin" data-page-section hidden>
+      <h2>Admin Dashboard</h2>
+
+      <p>Review submissions and moderate published content.</p>
+
+      <h3>Pending proposals</h3>
+      <div id="pendingIdeas"></div>
+
+      <p id="noPendingIdeas" hidden>
+        There are no pending proposals.
+      </p>
+
+      <h3>Published and archived ideas</h3>
+      <div id="adminPublishedIdeas"></div>
+
+      <h3>Discussion moderation</h3>
+      <div id="adminComments"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>IdeaHub — CSCC Tech Department prototype</p>
+  </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
